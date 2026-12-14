@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a natural number",
+      "id": "natural-witness",
+      "lean_fragment": "∃ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "自然数 $n>1$",
+      "id": "strict-lower-bound",
+      "lean_fragment": "1 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n>1$, Euler’s totient function $\\varphi(n)$ counts the positive integers less than $n$ that are coprime to $n$.",
+      "id": "totient-definition",
+      "lean_fragment": "Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使得 $\\varphi(n)\\mid n+1$",
+      "id": "plus-one-divisibility",
+      "lean_fragment": "Nat.totient n ∣ n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and different from each of the eight known solutions?\n\n$2$, $3$, $15$, $255$, $65535$, $83623935$, $4294967295$, $6992962672132095$.",
+      "id": "exclude-eight-known-solutions",
+      "lean_fragment": "n ∉ ([2, 3, 15, 255, 65535, 83623935, 4294967295, 6992962672132095] : List ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ba88300cd16b060bfd21d4cfe6d1eedbd3ac835",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish the existence of another solution. A disproof would show that every natural number greater than one satisfying the divisibility appears in Lehmer’s corrected list.",
+      "credit": "D. H. Lehmer found the eight solutions and ruled out further solutions with fewer than seven distinct prime factors. Erick Wong’s computation ruled out the case of exactly seven distinct prime factors.",
+      "motivation": "Euler’s totient counts how many smaller positive integers are coprime to a number. Lehmer’s second totient equation asks when that count divides one more than the number itself. Eight nontrivial solutions were known, leaving the question of whether the list can grow.",
+      "statement": "Does there exist a natural number $n>1$ satisfying $\\varphi(n)\\mid n+1$ and different from each of the eight known solutions?\n\n$2$, $3$, $15$, $255$, $65535$, $83623935$, $4294967295$, $6992962672132095$.",
+      "title": "Additional solutions to Lehmer’s second totient equation"
+    },
+    "zh": {
+      "contribution": "证明可确认存在额外解。否证可确认，大于一且满足整除条件的自然数全部在 Lehmer 经订正的八项表中。",
+      "credit": "D. H. Lehmer 找到这八个解，并排除了不同素因子少于七个的其他解。Erick Wong 的计算进一步排除了恰有七个不同素因子的情形。",
+      "motivation": "欧拉函数计算小于一个整数且与它互素的正整数个数。Lehmer 的第二个欧拉函数方程问，这个个数何时能整除原数加一。已知有八个非平凡解，因而可以追问还有没有第九个。",
+      "statement": "是否存在自然数 $n>1$，使得 $\\varphi(n)\\mid n+1$，且 $n$ 异于以下每一个已知解？\n\n$2$、$3$、$15$、$255$、$65535$、$83623935$、$4294967295$、$6992962672132095$。",
+      "title": "Lehmer 第二个欧拉函数方程的额外解"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-082155-B414-LehmerSecondTotientEquationHasAnAdditionalSolution",
+  "review_scope": {
+    "boundary_cases": "现代约定下 n=1 虽满足整除，却不满足严格下界。n=2 的整除商是 3，因属于八项表而排除。第六项采用原刊正确分解 3·5·17·353·929。",
+    "correspondence": {
+      "conclusion": "P 表示存在额外解。若对每个 n>1，φ(n) 整除 n+1 都推出 n 属于八项表，则得到 ¬P。",
+      "correspondence": "同一 n 的存在量词、严格下界、Nat.totient、正号和八项非成员约束，依次覆盖英中文题面全部数学要求。",
+      "definitions": "φ(n) 计数小于 n 且与 n 互素的正整数。n>1 时 0 与 n 不互素，故这个定义与 Mathlib 的自然数计数一致。",
+      "hypotheses": "中英文均要求 n 为自然数且大于 1，φ(n) 整除 n+1，并逐项排除八个常量。Lean 对同一个 n 施加三个合取条件。",
+      "reviewer": "site-review-SNMGyg7sXpUGiA354hJ2-G_MJ9IfYssds0vEycU4eAk",
+      "scope": "问题涵盖 n>1 的任意大小、全部可行的整数商与任意素因子个数。清单主项的 n−1 方程另有题目。",
+      "source_statement": "D. H. Lehmer 1932 年原刊第 745 页的方程（2）为 kφ(n)=n+1。第 751 页列出已知项并留下是否有其他解的问题。本题面将这段历史原问写成闭合的存在命题。"
+    },
+    "dependencies": "冻结 Target.lean 引入 Mathlib，并以一个闭合 Prop 登记目标。正文审查依据是固定目标、相同修订的管理引文、1932 年原刊、Wong 的学位论文及所引 OEIS 条目。本站证明验收仍以题仓固定提交的正式核验为准。",
+    "domains": "见证 n 属于 ℕ，整除的隐含商 k 也属于 ℕ。由于 φ(n) 与 n+1 均为正，原文整数商与 Lean 自然数商在此范围等价。",
+    "nonvacuity": "以素因子乘积验证了八个互异的已知解。只验证这些解不能证明另有见证，它们的已知存在使否证后的列表穷尽结论有实际内容。",
+    "preparer": "site-publication-2ba88300cd16b060bfd21d4cfe6d1eedbd3ac835",
+    "reviewer": "site-review-SNMGyg7sXpUGiA354hJ2-G_MJ9IfYssds0vEycU4eAk",
+    "source_sha256": "15d44008872409970097e444d550c2a6aadc391d89d19e28e9bf62903e71a37c",
+    "target_digest": "a17282212c4da8340ae24687ad8bc351cb65c9fbd82ef3b43436e55e91dc537d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. H. Lehmer"
+    ],
+    "locator": "Equation (2) on printed page 745 and the final paragraph and footnote on page 751. The correct sixth solution appears in Case V on page 750.",
+    "path": "README.md",
+    "prior_credit": "D. H. Lehmer identified the eight solutions and excluded any others with fewer than seven distinct prime factors. Case V of the paper gives the correct sixth solution. Erick Wong extended the computational exclusion to seven distinct prime factors.",
+    "revision": "2ba88300cd16b060bfd21d4cfe6d1eedbd3ac835",
+    "sha256": "15d44008872409970097e444d550c2a6aadc391d89d19e28e9bf62903e71a37c"
+  },
+  "source_digest": "15d44008872409970097e444d550c2a6aadc391d89d19e28e9bf62903e71a37c",
+  "sources": {
+    "README.md": {
+      "sha256": "15d44008872409970097e444d550c2a6aadc391d89d19e28e9bf62903e71a37c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ n : ℕ, 1 < n ∧ Nat.totient n ∣ n + 1 ∧\n  n ∉ ([2, 3, 15, 255, 65535, 83623935, 4294967295, 6992962672132095] : List ℕ)\n)\n",
+    "state": "preparing",
+    "target_digest": "a17282212c4da8340ae24687ad8bc351cb65c9fbd82ef3b43436e55e91dc537d"
+  },
+  "target_id": "proposition"
+}

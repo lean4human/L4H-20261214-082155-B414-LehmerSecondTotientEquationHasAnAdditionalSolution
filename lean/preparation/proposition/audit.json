@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p. 745 的方程（2）含素数解 2 和 3，且二者都明确列为已知解。自然数的类型和列表同时保留这个历史范围。",
+      "clause": "natural-witness",
+      "conclusion": "正向结论需要一个满足全部条件的 n。否证需要对每个自然数证明它无法同时满足这些条件。",
+      "definitions": "Lean 的 ℕ 是自然数类型。题面所用的记数约定即便从 1 开始，也与此目标在 1<n 条件下取得同一取值域。",
+      "dependencies": "该量词使用 Lean 的存在类型与 ℕ。Manuel Norman 的 arXiv:2106.11781v1 和原登记固定的 Formal Conjectures 声明用于识别清单主项。",
+      "hypotheses": "存在量词的本体是一组并列条件。原问和 Lean 都允许考察整个自然数域，候选的素数或合数身份由其余条件推出。",
+      "nonvacuity": "2 和 3 展示自然数域和整除关系有实际实例。它们均在排除列表中，因此存在量词仍要求一个真正不同的值。",
+      "quantifiers": "存在量词只引入一个自然数 n，大小、整除及八项排除都对同一个 n 同时成立。中文“是否存在自然数”给出相同的绑定。",
+      "scope_and_credit": "清单主项和 Norman 摘要问 n−1 的合数解。该分项来自 Lehmer 同一原刊的方程（2）及其结尾，原问题归功 D. H. Lehmer。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使采用 φ(1)=1，1 也仅是 A203966 和 A050474 中的平凡项。Lean 的严格不等式还排除其自然数类型中的 0。",
+      "clause": "strict-lower-bound",
+      "conclusion": "正向见证必须通过严格下界。否证的穷尽结论覆盖全部 n>1，保留 n=0 与 n=1 在目标之外。",
+      "definitions": "1 与 n 都按自然数解释。英文和中文均写严格大于 1，Lean 使用等价的逆序记法 1<n。",
+      "dependencies": "该边界只用自然数严格次序。A203966、A050474 的首项和原刊第 745 页的计数定义支持现代题面对边界的明确写法。",
+      "hypotheses": "大于 1 的界与两种语言对欧拉函数的定义共用同一范围。n=1 的现代约定 φ(1)=1 对该目标的真假没有影响。",
+      "nonvacuity": "2 是严格下界以上的第一个数，且 φ(2)=1 整除 3。其最终被排除的依据是已知列表中的 2。",
+      "quantifiers": "1<n 是同一个存在见证的第一项条件。否证中它成为对任意自然数 n 适用的前提，仍然约束整除式和列表中的同一个 n。",
+      "scope_and_credit": "分项保留 Lehmer 的非平凡范围。OEIS 自 1 起列项的惯例属于数列的定义域，本站题面把审查对象限定为 n>1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时只有正整数 1 被计数，故 φ(2)=1。n=1 处的约定差异随严格下界消除。",
+      "clause": "totient-definition",
+      "conclusion": "计算所得的同一自然数 φ(n) 作为整除式左操作数。用错计数对象会改变整除条件和最终解集。",
+      "definitions": "Nat.totient n 计数小于 n 且与 n 互素的自然数。在 n>1 时 gcd(0,n)=n，故是否从 0 开始枚举给出相同计数。",
+      "dependencies": "冻结目标从 Mathlib 引入 Nat.totient，题面采用原刊第 745 页的欧拉函数定义。此处的对应关系可从计数域和互素条件静态核读。",
+      "hypotheses": "中英文定义段均以 n>1 为适用条件，对应 Lean 本体第一项。互素是对被计数的 a 与 n 的关系，只有 n 是题目见证。",
+      "nonvacuity": "对每个 n>1，1 都在计数范围内且与 n 互素，所以 φ(n)≥1。计算 15 得到 φ(15)=8，可与原刊已知解交叉核对。",
+      "quantifiers": "计数对象逐个取整数 a 且 1≤a<n，要求 gcd(a,n)=1。这个内部计数依赖外层给定的同一个 n。",
+      "scope_and_credit": "第 745 页在方程（1）后引入 φ，并在方程（2）继续使用同一函数。中文假设对正整数、小于关系和互素条件的翻译逐项一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 给出商 3。其余七个已知项的商均为 2，故原文的整除范围在已知项中也包含不同的商。",
+      "clause": "plus-one-divisibility",
+      "conclusion": "正向需要证明一个候选的 φ(n) 确实整除 n+1。否证覆盖所有满足整除的 n，进而覆盖该 n 可能取得的任何整数商。",
+      "definitions": "Lean 的 ∣ 表示左数整除右数。题面竖线的左侧是 φ(n)，右侧是 n+1，对应第 745 页方程（2）的乘法写法。",
+      "dependencies": "对 n>2 的解，gcd(n,φ(n))=1 排除平方因子，φ(n) 为偶数推出 n 为奇数。这些是整除的推论，可用于理解原刊及 Wong 的搜索范围。",
+      "hypotheses": "从 1≤φ(n)≤n−1 和 n>1 得到若整除成立则整数商至少为 2。目标本身对商和素因子数均无上界。",
+      "nonvacuity": "例如 n=15 时 8 整除 16，n=3 时 2 整除 4。两例确认整除方向和 n+1 的常数项，并用于核对排除列表。",
+      "quantifiers": "自然数整除隐含存在商 k，使 n+1=φ(n)·k。这个 k 可随所选 n 变化，原刊的整数商因 n+1>0 与 φ(n)>0 必为正。",
+      "scope_and_credit": "A203966 覆盖整除及其各商。A050474 的定义固定 k=2，其 10^31 以下搜索报告只覆盖该分支。高商在 A203966 注释中只有必要下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第 751 页汇总的第六项漏了 17，印出的乘积 4919055 的整除余数为 2305808。正确乘积为 83623935。",
+      "clause": "exclude-eight-known-solutions",
+      "conclusion": "给出列表以外的满足项即可证明 P。证明对任意 n>1，若 φ(n) 整除 n+1 则 n 属于该列表，即可证明 ¬P。",
+      "definitions": "被排除的是八个自然数的字面值。中文题面的“异于以下每一个”与英文的 “different from each” 均表达全列表排除。",
+      "dependencies": "八个自然数常量和 List ℕ 的成员关系足以准确表达排除条件。第 750 页的情形五和第 751 页脚注支持第六项的订正。",
+      "hypotheses": "列表排除与 n>1 和整除同时成立。历史列表的第六项应采用第 750 页和第 751 页脚注开头的分解。",
+      "nonvacuity": "按八组不同素因子用 φ(n)=∏(p−1) 逐项复算，八个值都是解且彼此各异。其中 φ(83623935)=41811968。",
+      "quantifiers": "对已给的 n，列表非成员等价于对列表内每个 a 都有 n≠a。列表项依次固定，排除范围在现有存在量词的本体内。",
+      "scope_and_credit": "八项归功 Lehmer。脚注另给以 6992962672132097 为素数的条件候选，但该数可被 73 整除，而且按实际素因数复算候选的整除余数为 669883930600946793106175426560。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54afc7961d3f7dba8d8b98757fcc5c183497d5528385e32ba5b24a061535aa1b",
+  "repository": "lean4human/L4H-20261214-082155-B414-LehmerSecondTotientEquationHasAnAdditionalSolution",
+  "reviewer_operation": "site-review-SNMGyg7sXpUGiA354hJ2-G_MJ9IfYssds0vEycU4eAk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "修订 3 的管理回执、题号、仓库地址及 publicationUrl 中的提交与冻结坐标相符。Target.lean 的 SHA-256 与 targetDigest 相同，目标正文和管理回执的 leanStatement 逐字一致。用给定 KaTeX 0.19.1 严格渲染英文题面 10 处、英文定义 4 处、中文题面 11 处、中文定义 4 处，29 处均生成 MathML，且四段在管理回执与冻结稿之间逐字一致。 简报指定的 workers/1103-038 目录在当前检出缺失。第 745、751 页由实现回执所列的固定扫描件补证并核对摘要，第 750 页按同一原刊扫描定位核读。\n\n清单登记的 Norman 2021 年 v1 摘要和固定的 Formal Conjectures 声明均指方程（1）的 n−1 合数问题。此分项的直接来源是 D. H. Lehmer 1932 年 10 月第 38 卷第 10 期原刊。第 745 页方程（2）给出正号与少于七个不同素因子的范围，第 751 页末段提出额外解的可能，脚注保留条件候选。第 750 页 Case V 和第 751 页脚注开头都给出第六项 3·5·17·353·929。第 751 页汇总漏印 17。独立乘积核算确认 83623935 和其余七项均成立，并确认脚注素性条件失败。对应原件 https://doi.org/10.1090/S0002-9904-1932-05521-5 https://archive.org/download/sim_american-mathematical-society-bulletin_1932-12_38_12/page/n98.jpg https://archive.org/download/sim_american-mathematical-society-bulletin_1932-12_38_12/page/n103.jpg https://archive.org/download/sim_american-mathematical-society-bulletin_1932-12_38_12/page/n104.jpg\n\n从加拿大图书档案馆取得 Wong 1997 年 8 月学位论文，文件摘要与实现回执所登记的 PDF 完全一致。摘要说搜索至七个素因子，§3.3.2 起首给出额外解至少八个，6826 个五素数前缀加两个尾部素数对应恰七个。第 27 页的结果句写 8，与摘要、前缀计数及 §3.4 对八因子搜索的估算相冲突。因此采用引文中的恰七个排除。对 2<n 且至多有七个不同素因子的解，n 为奇且平方自由。固定因子数时 (n+1)/φ(n) 在选取最小的若干个奇素数时最大，七个以内各上界的最大值为 2424923/829440<3。因此该范围只可能有商 2。Wong 的题名页保留版权，馆方页记载给加拿大国家图书馆的非独占许可。本审核以文献事实归功。论文原件 https://central.bac-lac.gc.ca/.item?app=Library&id=MQ24272&op=pdf#page=34\n\nA203966 所引 2022 年 1 月 30 日注释给商 3 和商至少 4 的必要下界。数列列出的 1 超出本题范围，2 是必须单列的商 3 特例。A050474 记录漏印勘误，且 2026 年 3 月 22 日的 10^31 以下结果只报告商固定为 2 的有限范围。所核资料未给出超出八项的实际见证，也未给出覆盖任意 n 和任意商的一般否证。因此与管理回执的 number-theory、research-paper、open-question、classic-problems 分类一致。当前证据支持审查准入，本站定案需在固定题仓提交获得正式的 P 或 ¬P 证明核验与交付产物。此处为静态核读。数列原件 https://oeis.org/A203966/internal https://oeis.org/A050474/internal",
+  "source_digest": "15d44008872409970097e444d550c2a6aadc391d89d19e28e9bf62903e71a37c",
+  "target_id": "proposition"
+}
