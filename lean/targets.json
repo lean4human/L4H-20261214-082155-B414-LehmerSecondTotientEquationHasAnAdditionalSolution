@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-082155-B414-LehmerSecondTotientEquationHasAnAdditionalSolution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a17282212c4da8340ae24687ad8bc351cb65c9fbd82ef3b43436e55e91dc537d",
+      "source": {
+        "revision": "633ed921bc33d7609c94128ffc3f6403bb2d01bc",
+        "path": "README.md",
+        "sha256": "ac6d1142ebbf7bb5e81611db1ca9d50715aacd80e885da154507aa8e3284bb3d",
+        "authors": [
+          "D. H. Lehmer"
+        ],
+        "locator": "Equation (2) on printed page 745 and the final paragraph and footnote on page 751. The correct sixth solution appears in Case V on page 750.",
+        "prior_credit": "D. H. Lehmer identified the eight solutions and excluded any others with fewer than seven distinct prime factors. Case V of the paper gives the correct sixth solution. Erick Wong extended the computational exclusion to seven distinct prime factors."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a natural number $n>1$ satisfying $\\varphi(n)\\mid n+1$ and different from each of the eight known solutions?\n\n$2$, $3$, $15$, $255$, $65535$, $83623935$, $4294967295$, $6992962672132095$.",
+          "title": "Additional solutions to Lehmer’s second totient equation",
+          "value": "A proof would produce an additional solution of Lehmer’s second equation. A disproof would establish that his eight solutions exhaust the natural numbers greater than one that satisfy the divisibility."
+        },
+        "zh": {
+          "statement": "是否存在自然数 $n>1$，使得 $\\varphi(n)\\mid n+1$，且 $n$ 异于以下每一个已知解？\n\n$2$、$3$、$15$、$255$、$65535$、$83623935$、$4294967295$、$6992962672132095$。",
+          "title": "Lehmer 第二个欧拉函数方程的额外解",
+          "value": "证明此命题即可确认 Lehmer 的第二个方程存在额外解。否证此命题即可确认，在大于一的自然数中，Lehmer 找出的八个解已经穷尽全部解。"
+        }
+      }
+    }
+  }
 }
