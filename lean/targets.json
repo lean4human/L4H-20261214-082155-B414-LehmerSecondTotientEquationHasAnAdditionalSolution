@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a17282212c4da8340ae24687ad8bc351cb65c9fbd82ef3b43436e55e91dc537d",
-      "source": {
-        "revision": "2ba88300cd16b060bfd21d4cfe6d1eedbd3ac835",
-        "path": "README.md",
-        "sha256": "15d44008872409970097e444d550c2a6aadc391d89d19e28e9bf62903e71a37c",
-        "authors": [
-          "D. H. Lehmer"
-        ],
-        "locator": "Equation (2) on printed page 745 and the final paragraph and footnote on page 751. The correct sixth solution appears in Case V on page 750.",
-        "prior_credit": "D. H. Lehmer identified the eight solutions and excluded any others with fewer than seven distinct prime factors. Case V of the paper gives the correct sixth solution. Erick Wong extended the computational exclusion to seven distinct prime factors."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a natural number $n>1$ satisfying $\\varphi(n)\\mid n+1$ and different from each of the eight known solutions?\n\n$2$, $3$, $15$, $255$, $65535$, $83623935$, $4294967295$, $6992962672132095$.",
@@ -35,7 +23,43 @@
           "title": "Lehmer 第二个欧拉函数方程的额外解",
           "value": "证明此命题即可确认 Lehmer 的第二个方程存在额外解。否证此命题即可确认，在大于一的自然数中，Lehmer 找出的八个解已经穷尽全部解。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "现代约定下 n=1 虽满足整除，却不满足严格下界。n=2 的整除商是 3，因属于八项表而排除。第六项采用原刊正确分解 3·5·17·353·929。",
+        "correspondence": {
+          "conclusion": "P 表示存在额外解。若对每个 n>1，φ(n) 整除 n+1 都推出 n 属于八项表，则得到 ¬P。",
+          "correspondence": "同一 n 的存在量词、严格下界、Nat.totient、正号和八项非成员约束，依次覆盖英中文题面全部数学要求。",
+          "definitions": "φ(n) 计数小于 n 且与 n 互素的正整数。n>1 时 0 与 n 不互素，故这个定义与 Mathlib 的自然数计数一致。",
+          "hypotheses": "中英文均要求 n 为自然数且大于 1，φ(n) 整除 n+1，并逐项排除八个常量。Lean 对同一个 n 施加三个合取条件。",
+          "reviewer": "site-review-SNMGyg7sXpUGiA354hJ2-G_MJ9IfYssds0vEycU4eAk",
+          "scope": "问题涵盖 n>1 的任意大小、全部可行的整数商与任意素因子个数。清单主项的 n−1 方程另有题目。",
+          "source_statement": "D. H. Lehmer 1932 年原刊第 745 页的方程（2）为 kφ(n)=n+1。第 751 页列出已知项并留下是否有其他解的问题。本题面将这段历史原问写成闭合的存在命题。"
+        },
+        "dependencies": "冻结 Target.lean 引入 Mathlib，并以一个闭合 Prop 登记目标。正文审查依据是固定目标、相同修订的管理引文、1932 年原刊、Wong 的学位论文及所引 OEIS 条目。本站证明验收仍以题仓固定提交的正式核验为准。",
+        "domains": "见证 n 属于 ℕ，整除的隐含商 k 也属于 ℕ。由于 φ(n) 与 n+1 均为正，原文整数商与 Lean 自然数商在此范围等价。",
+        "evidence": {
+          "audit_sha256": "81d69f706bcf51db4fa773f82867e25587d2af94485eb448441c07678adddc17",
+          "owner_pull_request": 1,
+          "proposal_sha256": "54afc7961d3f7dba8d8b98757fcc5c183497d5528385e32ba5b24a061535aa1b"
+        },
+        "nonvacuity": "以素因子乘积验证了八个互异的已知解。只验证这些解不能证明另有见证，它们的已知存在使否证后的列表穷尽结论有实际内容。",
+        "preparer": "site-publication-2ba88300cd16b060bfd21d4cfe6d1eedbd3ac835",
+        "reviewer": "site-review-SNMGyg7sXpUGiA354hJ2-G_MJ9IfYssds0vEycU4eAk",
+        "source_sha256": "15d44008872409970097e444d550c2a6aadc391d89d19e28e9bf62903e71a37c",
+        "target_digest": "a17282212c4da8340ae24687ad8bc351cb65c9fbd82ef3b43436e55e91dc537d"
+      },
+      "source": {
+        "authors": [
+          "D. H. Lehmer"
+        ],
+        "locator": "Equation (2) on printed page 745 and the final paragraph and footnote on page 751. The correct sixth solution appears in Case V on page 750.",
+        "path": "README.md",
+        "prior_credit": "D. H. Lehmer identified the eight solutions and excluded any others with fewer than seven distinct prime factors. Case V of the paper gives the correct sixth solution. Erick Wong extended the computational exclusion to seven distinct prime factors.",
+        "revision": "2ba88300cd16b060bfd21d4cfe6d1eedbd3ac835",
+        "sha256": "15d44008872409970097e444d550c2a6aadc391d89d19e28e9bf62903e71a37c"
+      },
+      "state": "ready",
+      "target_digest": "a17282212c4da8340ae24687ad8bc351cb65c9fbd82ef3b43436e55e91dc537d"
     }
   }
 }
